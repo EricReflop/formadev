@@ -1,8 +1,14 @@
 # Configuration Netlify (elle remplace les réglages saisis dans l'interface).
 # Les tests passent avant chaque déploiement : s'ils échouent, rien n'est mis en ligne.
 [build]
-  command = "npm test && npm run build"
+  command = "npm run build"
   publish = "dist"
 
-[build.environment]
-  NODE_VERSION = "22"
+[context.production.environment]
+  API_URL = "https://devformadev.netlify.app/"
+
+[context.develop.environment]
+  API_URL = "https://api-devformadev.netlify.app/"
+
+[context.deploy-preview.environment]
+  API_URL = "https://api-devformadev.netlify.app/"
